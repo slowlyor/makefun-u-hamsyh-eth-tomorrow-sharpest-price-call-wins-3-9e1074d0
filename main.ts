@@ -12,7 +12,7 @@ const ENTRY = [
   "Invalidation: a daily close below $1,263 breaks today's low and the call is wrong; $1,200 follows.",
 ].join("\n");
 
-const outDir = join(dirname(fileURLToPath(import.meta.url)), "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY + "\n", "utf8");
 console.log(`Wrote ${ENTRY.length} characters to output/entry.txt`);
